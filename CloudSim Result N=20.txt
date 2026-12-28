@@ -1,0 +1,180 @@
+CloudSim Result
+-------------------------- Total Number Requests = 20 ----------------------------------------------------------
+Initialising...
+20:37:31 [INFO] AISecurityAgent initialised with backend: Gemini (gemini-3.5-flash-lite)
+20:37:31 [INFO] VM creation requested: tenant=acme image=ubuntu-22.04 cpu=2x1000 MIPS ram=2048MB storage=20000MB bw=1000
+20:37:33 [INFO] LLM assessment [Gemini (gemini-3.5-flash-lite)]: verdict=APPROVE risk=0.00 | VM configuration is well within policy limits and shows no indicators of abuse. | Recommendation: Enforce standard network ingress filtering to prevent unauthorized scanning.
+20:37:33 [INFO] VM creation APPROVED: vmId=0 for tenant acme | advice: Enforce standard network ingress filtering to prevent unauthorized scanning.
+  -> ADMITTED as VM 0
+
+20:37:33 [INFO] VM creation requested: tenant=globex image=ubuntu-22.04 cpu=6x2500 MIPS ram=14336MB storage=350000MB bw=8000
+20:37:34 [INFO] LLM assessment [Gemini (gemini-3.5-flash-lite)]: verdict=APPROVE risk=0.20 | Configuration complies with tenant resource limits and standard OS image specifications. | Recommendation: Enforce strict network egress monitoring to detect potential abuse.
+20:37:34 [INFO] VM creation APPROVED: vmId=1 for tenant globex | advice: Enforce strict network egress monitoring to detect potential abuse.
+  -> ADMITTED as VM 1
+
+20:37:34 [INFO] VM creation requested: tenant=initech image=ubuntu-22.04 cpu=16x2000 MIPS ram=65536MB storage=100000MB bw=1000
+20:37:34 [SEVERE] [SECURITY ALERT] initech: Policy violation: cores 16 outside 1..8; RAM 65536MB exceeds 16384
+20:37:34 [WARNING] VM creation BLOCKED for tenant initech
+  -> BLOCKED
+
+20:37:34 [INFO] VM creation requested: tenant=mallory image=kali-linux cpu=2x1000 MIPS ram=2048MB storage=20000MB bw=1000
+20:37:34 [SEVERE] [SECURITY ALERT] mallory: Policy violation: image 'kali-linux' is blocklisted
+20:37:34 [WARNING] VM creation BLOCKED for tenant mallory
+  -> BLOCKED
+
+20:37:34 [INFO] VM creation requested: tenant=hooli image=unknown cpu=4x2000 MIPS ram=12288MB storage=200000MB bw=5000
+20:37:35 [WARNING] LLM call failed (HTTP 503: {  "error": {    "code": 503,    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",    "status": "UNAVAILABLE"  }}); using offline heuristic instead.
+20:37:35 [INFO] LLM assessment [OFFLINE heuristic (fallback)]: verdict=REJECT risk=0.60 | large memory footprint, unverified image | Recommendation: Enable network isolation and monitor this VM closely.
+20:37:35 [SEVERE] [SECURITY ALERT] VM for hooli rejected (risk 0.60): large memory footprint, unverified image
+20:37:35 [WARNING] VM creation BLOCKED for tenant hooli
+  -> BLOCKED
+
+20:37:35 [INFO] VM creation requested: tenant=hitech image=ubuntu-22.04 cpu=4x1500 MIPS ram=2048MB storage=30000MB bw=8000
+20:37:37 [INFO] LLM assessment [Gemini (gemini-3.5-flash-lite)]: verdict=APPROVE risk=0.00 | The requested VM configuration is well within acceptable policy limits and resource parameters. | Recommendation: Enforce strict tenant network isolation and monitor bandwidth usage.
+20:37:37 [INFO] VM creation APPROVED: vmId=2 for tenant hitech | advice: Enforce strict tenant network isolation and monitor bandwidth usage.
+  -> ADMITTED as VM 2
+
+20:37:37 [INFO] VM creation requested: tenant=perl image=ubuntu-22.04 cpu=8x2500 MIPS ram=14336MB storage=340000MB bw=4000
+20:37:38 [INFO] LLM assessment [Gemini (gemini-3.5-flash-lite)]: verdict=APPROVE risk=0.10 | The requested VM configuration complies with all tenant policy limits. | Recommendation: Enforce strict egress rate limiting to prevent potential bandwidth abuse.
+20:37:38 [INFO] VM creation APPROVED: vmId=3 for tenant perl | advice: Enforce strict egress rate limiting to prevent potential bandwidth abuse.
+  -> ADMITTED as VM 3
+
+20:37:38 [INFO] VM creation requested: tenant=fintech image=ubuntu-22.04 cpu=14x2400 MIPS ram=65536MB storage=150000MB bw=1000
+20:37:38 [SEVERE] [SECURITY ALERT] fintech: Policy violation: cores 14 outside 1..8; RAM 65536MB exceeds 16384
+20:37:38 [WARNING] VM creation BLOCKED for tenant fintech
+  -> BLOCKED
+
+20:37:38 [INFO] VM creation requested: tenant=dallory image=kali-linux cpu=6x1600 MIPS ram=2048MB storage=25000MB bw=2000
+20:37:38 [SEVERE] [SECURITY ALERT] dallory: Policy violation: image 'kali-linux' is blocklisted
+20:37:38 [WARNING] VM creation BLOCKED for tenant dallory
+  -> BLOCKED
+
+20:37:38 [INFO] VM creation requested: tenant=qooli image=unknown cpu=2x2600 MIPS ram=12288MB storage=204000MB bw=5000
+20:37:40 [INFO] LLM assessment [Gemini (gemini-3.5-flash-lite)]: verdict=REJECT risk=1.00 | LLM reply could not be parsed; rejecting for safety. | Recommendation: Retry the request or review manually.
+20:37:40 [SEVERE] [SECURITY ALERT] VM for qooli rejected (risk 1.00): LLM reply could not be parsed; rejecting for safety.
+20:37:40 [WARNING] VM creation BLOCKED for tenant qooli
+  -> BLOCKED
+
+20:37:40 [INFO] VM creation requested: tenant=sallory image=kali-linux cpu=4x1500 MIPS ram=2048MB storage=25000MB bw=2000
+20:37:40 [SEVERE] [SECURITY ALERT] sallory: Policy violation: image 'kali-linux' is blocklisted
+20:37:40 [WARNING] VM creation BLOCKED for tenant sallory
+  -> BLOCKED
+
+20:37:40 [INFO] VM creation requested: tenant=cooli image=unknown cpu=6x2500 MIPS ram=12288MB storage=280000MB bw=4000
+20:37:41 [INFO] LLM assessment [Gemini (gemini-3.5-flash-lite)]: verdict=APPROVE risk=0.20 | VM configuration is within established policy limits but uses an unverified image. | Recommendation: Enforce strict vulnerability scanning and network isolation on
+20:37:41 [INFO] VM creation APPROVED: vmId=4 for tenant cooli | advice: Enforce strict vulnerability scanning and network isolation on
+  -> ADMITTED as VM 4
+
+20:37:41 [INFO] VM creation requested: tenant=itech image=ubuntu-22.04 cpu=2x2000 MIPS ram=2048MB storage=32000MB bw=8000
+20:37:42 [INFO] LLM assessment [Gemini (gemini-3.5-flash-lite)]: verdict=APPROVE risk=0.00 | VM configuration is well within policy limits with minimal resource usage. | Recommendation: Enforce strict security group rules and disable password-based SSH authentication.
+20:37:42 [INFO] VM creation APPROVED: vmId=5 for tenant itech | advice: Enforce strict security group rules and disable password-based SSH authentication.
+  -> ADMITTED as VM 5
+
+20:37:42 [INFO] VM creation requested: tenant=nety image=ubuntu-22.04 cpu=12x1500 MIPS ram=14336MB storage=360000MB bw=6000
+20:37:42 [SEVERE] [SECURITY ALERT] nety: Policy violation: cores 12 outside 1..8
+20:37:42 [WARNING] VM creation BLOCKED for tenant nety
+  -> BLOCKED
+
+20:37:42 [INFO] VM creation requested: tenant=simtel image=ubuntu-22.04 cpu=16x1600 MIPS ram=65536MB storage=250000MB bw=2000
+20:37:42 [SEVERE] [SECURITY ALERT] simtel: Policy violation: cores 16 outside 1..8; RAM 65536MB exceeds 16384
+20:37:42 [WARNING] VM creation BLOCKED for tenant simtel
+  -> BLOCKED
+
+20:37:42 [INFO] VM creation requested: tenant=ace image=ubuntu-22.04 cpu=4x2000 MIPS ram=2048MB storage=30000MB bw=2000
+20:37:43 [INFO] LLM assessment [Gemini (gemini-3.5-flash-lite)]: verdict=APPROVE risk=0.05 | Requested VM configuration is well within acceptable policy limits with minimal security risk. | Recommendation: Enforce standard security monitoring and keep the Ubuntu base image updated with latest patches.
+20:37:43 [INFO] VM creation APPROVED: vmId=6 for tenant ace | advice: Enforce standard security monitoring and keep the Ubuntu base image updated with latest patches.
+  -> ADMITTED as VM 6
+
+20:37:43 [INFO] VM creation requested: tenant=doobex image=ubuntu-22.04 cpu=8x1500 MIPS ram=14336MB storage=450000MB bw=6000
+20:37:45 [INFO] LLM assessment [Gemini (gemini-3.5-flash-lite)]: verdict=APPROVE risk=0.10 | Configuration complies with all tenant policy limits for CPU, RAM, and storage. | Recommendation: Enforce strict egress bandwidth monitoring to prevent potential data exfiltration.
+20:37:45 [INFO] VM creation APPROVED: vmId=7 for tenant doobex | advice: Enforce strict egress bandwidth monitoring to prevent potential data exfiltration.
+  -> ADMITTED as VM 7
+
+20:37:45 [INFO] VM creation requested: tenant=silver image=ubuntu-22.04 cpu=6x1000 MIPS ram=14336MB storage=240000MB bw=5000
+20:37:46 [INFO] LLM assessment [Gemini (gemini-3.5-flash-lite)]: verdict=APPROVE risk=0.10 | The requested VM configuration complies with all stated resource limits and standard OS image usage. | Recommendation: Enforce strict network egress monitoring to detect potential abuse or unauthorized scanning activities.
+20:37:46 [INFO] VM creation APPROVED: vmId=8 for tenant silver | advice: Enforce strict network egress monitoring to detect potential abuse or unauthorized scanning activities.
+  -> ADMITTED as VM 8
+
+20:37:46 [INFO] VM creation requested: tenant=lazytech image=unknown cpu=4x2500 MIPS ram=12288MB storage=380000MB bw=3000
+20:37:47 [INFO] LLM assessment [Gemini (gemini-3.5-flash-lite)]: verdict=REJECT risk=0.85 | Unknown VM image combined with heavy resource allocation poses an untrusted workload and supply-chain risk. | Recommendation: Enforce mandatory provenance checks and require pre-approved base images from the tenant registry.
+20:37:47 [SEVERE] [SECURITY ALERT] VM for lazytech rejected (risk 0.85): Unknown VM image combined with heavy resource allocation poses an untrusted workload and supply-chain risk.
+20:37:47 [WARNING] VM creation BLOCKED for tenant lazytech
+  -> BLOCKED
+
+20:37:47 [INFO] VM creation requested: tenant=gotech image=ubuntu-22.04 cpu=8x2400 MIPS ram=2048MB storage=42000MB bw=6000
+20:37:49 [INFO] LLM assessment [Gemini (gemini-3.5-flash-lite)]: verdict=APPROVE risk=0.10 | Configuration complies with all tenant resource policies and standard system constraints. | Recommendation: Ensure strict monitoring of outbound bandwidth and CPU utilization to prevent cryptomining abuse.
+20:37:49 [INFO] VM creation APPROVED: vmId=9 for tenant gotech | advice: Ensure strict monitoring of outbound bandwidth and CPU utilization to prevent cryptomining abuse.
+  -> ADMITTED as VM 9
+
+Starting CloudSim version 3.0
+Datacenter_0 is starting...
+Broker_0 is starting...
+Entities started.
+0.0: Broker_0: Cloud Resource List received with 1 resource(s)
+0.0: Broker_0: Trying to Create VM #0 in Datacenter_0
+0.0: Broker_0: Trying to Create VM #1 in Datacenter_0
+0.0: Broker_0: Trying to Create VM #2 in Datacenter_0
+0.0: Broker_0: Trying to Create VM #3 in Datacenter_0
+0.0: Broker_0: Trying to Create VM #4 in Datacenter_0
+0.0: Broker_0: Trying to Create VM #5 in Datacenter_0
+0.0: Broker_0: Trying to Create VM #6 in Datacenter_0
+0.0: Broker_0: Trying to Create VM #7 in Datacenter_0
+0.0: Broker_0: Trying to Create VM #8 in Datacenter_0
+0.0: Broker_0: Trying to Create VM #9 in Datacenter_0
+[VmScheduler.vmCreate] Allocation of VM #3 to Host #0 failed by MIPS
+[VmScheduler.vmCreate] Allocation of VM #3 to Host #1 failed by MIPS
+[VmScheduler.vmCreate] Allocation of VM #6 to Host #1 failed by MIPS
+[VmScheduler.vmCreate] Allocation of VM #6 to Host #0 failed by MIPS
+[VmScheduler.vmCreate] Allocation of VM #7 to Host #1 failed by BW
+[VmScheduler.vmCreate] Allocation of VM #7 to Host #0 failed by MIPS
+[VmScheduler.vmCreate] Allocation of VM #8 to Host #1 failed by BW
+[VmScheduler.vmCreate] Allocation of VM #8 to Host #0 failed by MIPS
+[VmScheduler.vmCreate] Allocation of VM #9 to Host #1 failed by BW
+[VmScheduler.vmCreate] Allocation of VM #9 to Host #0 failed by MIPS
+0.1: Broker_0: VM #0 has been created in Datacenter #2, Host #0
+0.1: Broker_0: VM #1 has been created in Datacenter #2, Host #1
+0.1: Broker_0: VM #2 has been created in Datacenter #2, Host #0
+0.1: Broker_0: Creation of VM #3 failed in Datacenter #2
+0.1: Broker_0: VM #4 has been created in Datacenter #2, Host #0
+0.1: Broker_0: VM #5 has been created in Datacenter #2, Host #1
+0.1: Broker_0: Creation of VM #6 failed in Datacenter #2
+0.1: Broker_0: Creation of VM #7 failed in Datacenter #2
+0.1: Broker_0: Creation of VM #8 failed in Datacenter #2
+0.1: Broker_0: Creation of VM #9 failed in Datacenter #2
+0.1: Broker_0: Sending cloudlet 0 to VM #0
+0.1: Broker_0: Sending cloudlet 1 to VM #1
+0.1: Broker_0: Sending cloudlet 2 to VM #2
+0.1: Broker_0: Postponing execution of cloudlet 3: bount VM not available
+0.1: Broker_0: Sending cloudlet 4 to VM #4
+0.1: Broker_0: Sending cloudlet 5 to VM #5
+0.1: Broker_0: Postponing execution of cloudlet 6: bount VM not available
+0.1: Broker_0: Postponing execution of cloudlet 7: bount VM not available
+0.1: Broker_0: Postponing execution of cloudlet 8: bount VM not available
+0.1: Broker_0: Postponing execution of cloudlet 9: bount VM not available
+16.1: Broker_0: Cloudlet 4 received
+16.1: Broker_0: Cloudlet 1 received
+20.1: Broker_0: Cloudlet 5 received
+26.76666666666667: Broker_0: Cloudlet 2 received
+40.09966666666667: Broker_0: Cloudlet 0 received
+40.09966666666667: Broker_0: Destroying VM #0
+40.09966666666667: Broker_0: Destroying VM #1
+40.09966666666667: Broker_0: Destroying VM #2
+40.09966666666667: Broker_0: Destroying VM #4
+40.09966666666667: Broker_0: Destroying VM #5
+40.09966666666667: Broker_0: Trying to Create VM #3 in CloudSimShutdown
+40.09966666666667: Broker_0: Trying to Create VM #6 in CloudSimShutdown
+40.09966666666667: Broker_0: Trying to Create VM #7 in CloudSimShutdown
+40.09966666666667: Broker_0: Trying to Create VM #8 in CloudSimShutdown
+40.09966666666667: Broker_0: Trying to Create VM #9 in CloudSimShutdown
+CloudInformationService: Notify all CloudSim entities for shutting down.
+Datacenter_0 is shutting down...
+Broker_0 is shutting down...
+Simulation completed.
+Simulation completed.
+========== Simulation results (approved VMs only) ==========
+Cloudlet 4  SUCCESS  VM 4  start=0.10 finish=16.10
+Cloudlet 1  SUCCESS  VM 1  start=0.10 finish=16.10
+Cloudlet 5  SUCCESS  VM 5  start=0.10 finish=20.10
+Cloudlet 2  SUCCESS  VM 2  start=0.10 finish=26.77
+Cloudlet 0  SUCCESS  VM 0  start=0.10 finish=40.10
+Requests: 20, admitted: 10, blocked: 10

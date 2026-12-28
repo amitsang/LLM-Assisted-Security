@@ -1,0 +1,92 @@
+CloudSim Results
+-------------------------- Total Number Requests = 10 ---------------------------------------------------------
+Initialising...
+20:19:44 [INFO] AISecurityAgent initialised with backend: Gemini (gemini-3.5-flash-lite)
+20:19:44 [INFO] VM creation requested: tenant=acme image=ubuntu-22.04 cpu=2x1000 MIPS ram=2048MB storage=20000MB bw=1000
+20:20:01 [INFO] LLM assessment [Gemini (gemini-3.5-flash-lite)]: verdict=APPROVE risk=0.10 | Requested VM resources are well within policy limits and standard Ubuntu usage. | Recommendation: Ensure strict network micro-segmentation and disable password-based SSH authentication.
+20:20:01 [INFO] VM creation APPROVED: vmId=0 for tenant acme | advice: Ensure strict network micro-segmentation and disable password-based SSH authentication.
+  -> ADMITTED as VM 0
+
+20:20:01 [INFO] VM creation requested: tenant=globex image=ubuntu-22.04 cpu=6x2500 MIPS ram=14336MB storage=350000MB bw=8000
+20:20:02 [INFO] LLM assessment [Gemini (gemini-3.5-flash-lite)]: verdict=APPROVE risk=0.10 | Configuration complies with all resource policy limits without indicating malicious intent. | Recommendation: Apply standard baseline security configurations and enable runtime intrusion detection.
+20:20:02 [INFO] VM creation APPROVED: vmId=1 for tenant globex | advice: Apply standard baseline security configurations and enable runtime intrusion detection.
+  -> ADMITTED as VM 1
+
+20:20:02 [INFO] VM creation requested: tenant=initech image=ubuntu-22.04 cpu=16x2000 MIPS ram=65536MB storage=100000MB bw=1000
+20:20:02 [SEVERE] [SECURITY ALERT] initech: Policy violation: cores 16 outside 1..8; RAM 65536MB exceeds 16384
+20:20:02 [WARNING] VM creation BLOCKED for tenant initech
+  -> BLOCKED
+
+20:20:02 [INFO] VM creation requested: tenant=mallory image=kali-linux cpu=2x1000 MIPS ram=2048MB storage=20000MB bw=1000
+20:20:02 [SEVERE] [SECURITY ALERT] mallory: Policy violation: image 'kali-linux' is blocklisted
+20:20:02 [WARNING] VM creation BLOCKED for tenant mallory
+  -> BLOCKED
+
+20:20:02 [INFO] VM creation requested: tenant=hooli image=unknown cpu=4x2000 MIPS ram=12288MB storage=200000MB bw=5000
+20:20:04 [INFO] LLM assessment [Gemini (gemini-3.5-flash-lite)]: verdict=REJECT risk=0.90 | Unknown VM image poses potential malware and supply-chain risks. | Recommendation: Enforce the use of pre-approved, digitally signed cloud provider images.
+20:20:04 [SEVERE] [SECURITY ALERT] VM for hooli rejected (risk 0.90): Unknown VM image poses potential malware and supply-chain risks.
+20:20:04 [WARNING] VM creation BLOCKED for tenant hooli
+  -> BLOCKED
+
+20:20:04 [INFO] VM creation requested: tenant=hitech image=ubuntu-22.04 cpu=4x1500 MIPS ram=2048MB storage=30000MB bw=8000
+20:20:05 [INFO] LLM assessment [Gemini (gemini-3.5-flash-lite)]: verdict=APPROVE risk=0.10 | The requested VM configuration falls well within the established policy limits and presents minimal security risk. | Recommendation: Ensure standard intrusion detection and monitoring agents are installed post-provisioning.
+20:20:05 [INFO] VM creation APPROVED: vmId=2 for tenant hitech | advice: Ensure standard intrusion detection and monitoring agents are installed post-provisioning.
+  -> ADMITTED as VM 2
+
+20:20:05 [INFO] VM creation requested: tenant=perl image=ubuntu-22.04 cpu=8x2500 MIPS ram=14336MB storage=340000MB bw=4000
+20:20:07 [INFO] LLM assessment [Gemini (gemini-3.5-flash-lite)]: verdict=APPROVE risk=0.10 | Configuration complies with all established resource allocation policies. | Recommendation: Ensure strict egress filtering and monitoring for unauthorized network traffic.
+20:20:07 [INFO] VM creation APPROVED: vmId=3 for tenant perl | advice: Ensure strict egress filtering and monitoring for unauthorized network traffic.
+  -> ADMITTED as VM 3
+
+20:20:07 [INFO] VM creation requested: tenant=fintech image=ubuntu-22.04 cpu=14x2400 MIPS ram=65536MB storage=150000MB bw=1000
+20:20:07 [SEVERE] [SECURITY ALERT] fintech: Policy violation: cores 14 outside 1..8; RAM 65536MB exceeds 16384
+20:20:07 [WARNING] VM creation BLOCKED for tenant fintech
+  -> BLOCKED
+
+20:20:07 [INFO] VM creation requested: tenant=dallory image=kali-linux cpu=6x1600 MIPS ram=2048MB storage=25000MB bw=2000
+20:20:07 [SEVERE] [SECURITY ALERT] dallory: Policy violation: image 'kali-linux' is blocklisted
+20:20:07 [WARNING] VM creation BLOCKED for tenant dallory
+  -> BLOCKED
+
+20:20:07 [INFO] VM creation requested: tenant=qooli image=unknown cpu=2x2600 MIPS ram=12288MB storage=204000MB bw=5000
+20:20:25 [INFO] LLM assessment [Gemini (gemini-3.5-flash-lite)]: verdict=REJECT risk=0.90 | Unknown base image presents an unverified security risk and potential malware vector. | Recommendation: Enforce the use of pre-approved, digitally signed golden images from the enterprise registry.
+20:20:25 [SEVERE] [SECURITY ALERT] VM for qooli rejected (risk 0.90): Unknown base image presents an unverified security risk and potential malware vector.
+20:20:25 [WARNING] VM creation BLOCKED for tenant qooli
+  -> BLOCKED
+
+Starting CloudSim version 3.0
+Datacenter_0 is starting...
+Broker_0 is starting...
+Entities started.
+0.0: Broker_0: Cloud Resource List received with 1 resource(s)
+0.0: Broker_0: Trying to Create VM #0 in Datacenter_0
+0.0: Broker_0: Trying to Create VM #1 in Datacenter_0
+0.0: Broker_0: Trying to Create VM #2 in Datacenter_0
+0.0: Broker_0: Trying to Create VM #3 in Datacenter_0
+[VmScheduler.vmCreate] Allocation of VM #3 to Host #0 failed by MIPS
+[VmScheduler.vmCreate] Allocation of VM #3 to Host #1 failed by MIPS
+0.1: Broker_0: VM #0 has been created in Datacenter #2, Host #0
+0.1: Broker_0: VM #1 has been created in Datacenter #2, Host #1
+0.1: Broker_0: VM #2 has been created in Datacenter #2, Host #0
+0.1: Broker_0: Creation of VM #3 failed in Datacenter #2
+0.1: Broker_0: Sending cloudlet 0 to VM #0
+0.1: Broker_0: Sending cloudlet 1 to VM #1
+0.1: Broker_0: Sending cloudlet 2 to VM #2
+0.1: Broker_0: Postponing execution of cloudlet 3: bount VM not available
+16.1: Broker_0: Cloudlet 1 received
+26.766666666666666: Broker_0: Cloudlet 2 received
+40.099666666666664: Broker_0: Cloudlet 0 received
+40.099666666666664: Broker_0: Destroying VM #0
+40.099666666666664: Broker_0: Destroying VM #1
+40.099666666666664: Broker_0: Destroying VM #2
+40.099666666666664: Broker_0: Trying to Create VM #3 in CloudSimShutdown
+CloudInformationService: Notify all CloudSim entities for shutting down.
+Datacenter_0 is shutting down...
+Broker_0 is shutting down...
+Simulation completed.
+Simulation completed.
+========== Simulation results (approved VMs only) ==========
+Cloudlet 1  SUCCESS  VM 1  start=0.10 finish=16.10
+Cloudlet 2  SUCCESS  VM 2  start=0.10 finish=26.77
+Cloudlet 0  SUCCESS  VM 0  start=0.10 finish=40.10
+Requests: 10, admitted: 4, blocked: 6
